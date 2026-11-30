@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="#install-with-ai"><strong>Quick start</strong></a> · <a href="#quick-demo">Demo</a> · <a href="#research-cases">Research cases</a><br>
-  <small><a href="https://wubing2023.github.io/PaperSpine/v6/">Website</a> · <a href="INSTALL-V6.en.md">Installation guide</a> · <a href="#ways-to-work">Compare editions</a> · <a href="https://wubing2023.github.io/PaperSpine/">Community atlas</a></small>
+  <small><a href="https://wubing2023.github.io/PaperSpine/v6/">Website</a> · <a href="INSTALL-V6.en.md">Installation guide</a> · <a href="#ways-to-work">Compare editions</a> · <a href="https://wubing2023.github.io/PaperSpine/">Community atlas</a> · <a href="#community-groups">WeChat &amp; QQ</a></small>
 </p>
 
 <p align="center">
@@ -214,6 +214,25 @@ Relative to each station’s June 20–22 median, the Atlantic–Great Lakes dif
 </tr></table>
 
 Followwriting illustrates how to use a reference’s structure while writing from the study’s own results. The other clips come from the released Windows workbench. [Watch a feedback-to-revision run](https://wubing2023.github.io/PaperSpine/v6/#revision) · [Full-size workbench screenshots](https://wubing2023.github.io/PaperSpine/v6/#examples)
+
+<a id="community-groups"></a>
+
+## Join the PaperSpine community
+
+Scan with WeChat or QQ to join the discussion. Open either card for the original image.
+
+<table>
+  <tr>
+    <th>WeChat · Group 1</th>
+    <th>QQ · Group 1</th>
+  </tr>
+  <tr>
+    <td align="center"><a href=".github/assets/community/wechat-group-1.jpg"><img src=".github/assets/community/wechat-group-1.jpg" height="265" alt="PaperSpine WeChat Group 1 invitation QR code"></a></td>
+    <td align="center"><a href=".github/assets/community/qq-group-1.jpg"><img src=".github/assets/community/qq-group-1.jpg" height="265" alt="PaperSpine QQ Group 1 invitation QR code"></a></td>
+  </tr>
+</table>
+
+Scan the WeChat invite before December 7, 2026.
 
 ## Development and community
 

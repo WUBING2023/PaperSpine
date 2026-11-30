@@ -13,7 +13,7 @@
 
 <p align="center">
   <a href="#install-with-ai"><strong>快速开始</strong></a> · <a href="#quick-demo">演示</a> · <a href="#research-cases">科研案例</a><br>
-  <small><a href="https://wubing2023.github.io/PaperSpine/v6/zh/">官网</a> · <a href="INSTALL-V6.md">安装文档</a> · <a href="#ways-to-work">版本选择</a> · <a href="https://wubing2023.github.io/PaperSpine/zh.html">社区星图</a></small>
+  <small><a href="https://wubing2023.github.io/PaperSpine/v6/zh/">官网</a> · <a href="INSTALL-V6.md">安装文档</a> · <a href="#ways-to-work">版本选择</a> · <a href="https://wubing2023.github.io/PaperSpine/zh.html">社区星图</a> · <a href="#community-groups">粉丝群</a></small>
 </p>
 
 <p align="center">
@@ -211,6 +211,25 @@ LIGO 案例可以直接查验这条链路。从论文中的到达顺序，回查
 </tr></table>
 
 Followwriting 短片演示如何借鉴论证写法、用本研究的结果落笔。其余片段来自已发布的 Windows 工作台。[查看反馈到返修过程](https://wubing2023.github.io/PaperSpine/v6/zh/#revision) · [原尺寸工作台截图](https://wubing2023.github.io/PaperSpine/v6/zh/#examples)
+
+<a id="community-groups"></a>
+
+## 粉丝群
+
+用微信或 QQ 扫码加入 PaperSpine 交流群，交流科研用法、提问和分享反馈。点击图片可查看原图。
+
+<table>
+  <tr>
+    <th>微信交流群 1</th>
+    <th>QQ 交流群 1</th>
+  </tr>
+  <tr>
+    <td align="center"><a href=".github/assets/community/wechat-group-1.jpg"><img src=".github/assets/community/wechat-group-1.jpg" height="265" alt="PaperSpine 微信交流群 1 入群二维码"></a></td>
+    <td align="center"><a href=".github/assets/community/qq-group-1.jpg"><img src=".github/assets/community/qq-group-1.jpg" height="265" alt="PaperSpine QQ 交流群 1 入群二维码"></a></td>
+  </tr>
+</table>
+
+微信二维码请在 2026 年 12 月 7 日前扫描。
 
 ## 开发与社区
 
