@@ -1,0 +1,50 @@
+name: V6 native skill invocation
+on:
+  push:
+    branches: [ci/v6-native-hosts-20261207]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    name: ${{ matrix.os }} / ${{ matrix.client }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, macos-15]
+        client: [codex, claude, dsh]
+    env:
+      PYTHONUTF8: "1"
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/native-hosts
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install real client and verify host
+        shell: bash
+        run: |
+          set -eu
+          python -c "import platform; print(platform.platform(), platform.machine()); assert (platform.system(),platform.machine().lower()) in [('Windows','amd64'),('Darwin','arm64')]"
+          node -v
+          case "${{ matrix.client }}" in
+            codex) package='@openai/codex@0.174.0' ;;
+            claude) package='@anthropic-ai/claude-code@2.1.337' ;;
+            dsh) package='@deepseek-ai/dsh@0.2.2-rc.5' ;;
+          esac
+          npm install --global --registry=https://registry.npmjs.org --no-audit --no-fund "$package"
+          npm list -g --depth=0 "$package"
+      - name: Discover and invoke each released skill with loopback model
+        run: python -u .github/native-hosts/probe.py ${{ matrix.client }}
+      - name: Create and read back a Windows Codex Workbench task
+        if: always() && runner.os == 'Windows' && matrix.client == 'codex'
+        run: python -u .github/native-hosts/probe.py workbench
