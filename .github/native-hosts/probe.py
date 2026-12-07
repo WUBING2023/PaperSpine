@@ -10,7 +10,6 @@ import sys
 import tempfile
 import threading
 import time
-import traceback
 import urllib.request
 import zipfile
 from pathlib import Path
@@ -88,17 +87,19 @@ def install(kind, skills_root):
         args.extend(["--profile-root", str(ROOT / "workbench-profile")])
     proc = run(args, timeout=220)
     print("Edition manager:", proc.stdout[:1200], flush=True)
-    return unpack / "edition_manager.py"
+    installed = json.loads(proc.stdout)
+    assert installed["version"] == VERSION
+    return Path(installed["manager"])
 
 
 class Codex:
     def __init__(self, binary, model):
-        cfg = Path(ENV["CODEX_HOME"]) / "config.toml"
-        with cfg.open("a", encoding="utf-8") as stream:
-            stream.write('\nmodel = "gpt-5.4"\nmodel_provider = "fixture"\n'
-                         '[model_providers.fixture]\nname = "Local CI"\nwire_api = "responses"\n'
-                         f'base_url = "{model.url}/v1"\nsupports_websockets = false\n')
-        self.proc = subprocess.Popen(binary + ["app-server", "--listen", "stdio://"], cwd=WORK, env=ENV,
+        # Preserve plugin and marketplace settings written by the release installer.
+        overrides = {"model":"gpt-5.4", "model_provider":"fixture", "model_providers.fixture.name":"Local CI",
+                     "model_providers.fixture.wire_api":"responses", "model_providers.fixture.base_url":model.url+"/v1",
+                     "model_providers.fixture.supports_websockets":False}
+        args = [arg for key, value in overrides.items() for arg in ("-c", key+"="+json.dumps(value))]
+        self.proc = subprocess.Popen(binary + args + ["app-server", "--listen", "stdio://"], cwd=WORK, env=ENV,
                                      stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=None,
                                      text=True, encoding="utf-8", errors="replace", bufsize=1)
         self.messages = queue.Queue()
@@ -157,7 +158,6 @@ class Codex:
 
 
 def read_skills(client, binary, skills_root):
-    import re
     entries = {}
     for name in TARGETS:
         text = (skills_root / name / "SKILL.md").read_text(encoding="utf-8")
@@ -224,8 +224,25 @@ def read_skills(client, binary, skills_root):
 
 
 def workbench(manager, skills_root, binary):
-    registered = run(binary + ["plugin","list","--marketplace","paperspine","--json"],require=False)
-    print("Plugin listing:", (registered.stdout or registered.stderr)[:850])
+    registered = run(binary + ["plugin","list","--marketplace","paperspine-editions","--json"])
+    installed = json.loads(registered.stdout)["installed"]
+    plugin = next(item for item in installed if item["pluginId"] == "paper-spine-web@paperspine-editions")
+    assert plugin["version"] == "6.0.0-beta.2+2026111404" and plugin.get("enabled", True)
+    result("Codex Web plugin registered", True, json.dumps(plugin)[:600])
+    model = Model({"paper-spine-web":("Open or resume the optional local PaperSpine workbench",
+                                       "Use the installed PaperSpine Skills Pack. Open the sibling")})
+    codex = Codex(binary, model)
+    try:
+        paths = codex.skills()
+        name, path = next((name, path) for name, path in paths.items()
+                          if name.split(":")[-1] == "paper-spine-web")
+        result("Codex discovers installed Web plugin skill", True, name)
+        codex.invoke(name, path)
+        assert any("paper-spine-web" in bodies for _, bodies in model.observed)
+        result("Codex invokes installed Web plugin skill", True, name)
+    finally:
+        codex.proc.terminate()
+        model.server.shutdown()
     def web(*args):
         proc = run([sys.executable,"-B",manager,"--skills-root",skills_root,"web",*args],timeout=120)
         return json.loads(proc.stdout)
@@ -239,15 +256,16 @@ def workbench(manager, skills_root, binary):
                         "command_id":"ci-create","payload":{"mode":"open","title":title}}}), encoding="utf-8")
         opened = web("host","call","--task-id",task,"--tool","paperspine_open_task","--arguments-file",str(args))
         print("Create:", json.dumps(opened,ensure_ascii=True)[:1200])
-        assert task in json.dumps(opened) and '"error"' not in json.dumps(opened)
+        assert opened["result_type"] == "completed" and opened["task_id"] == task
+        assert opened["projection"]["title"] == title and opened["task_version"] == 1
         args.write_text(json.dumps({"task_id":task}),encoding="utf-8")
         fetched = web("host","call","--task-id",task,"--tool","paperspine_get_task","--arguments-file",str(args))
         print("Read:", json.dumps(fetched,ensure_ascii=True)[:1200])
-        assert task in json.dumps(fetched) and title in json.dumps(fetched)
+        assert fetched["task_id"] == task and fetched["title"] == title and fetched["task_version"] == 1
         url = launch["address"].rstrip("/") + "/api/v1/tasks/" + task
         with urllib.request.urlopen(url, timeout=15) as response:
             via_http = json.load(response)
-        assert via_http["task_id"] == task and title in json.dumps(via_http)
+        assert via_http["task_id"] == task and via_http["title"] == title and via_http["task_version"] == 1
         result("Workbench create and read persistent task through host and Web API", True, task)
     finally:
         web("stop")
