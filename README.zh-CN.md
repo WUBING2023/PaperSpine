@@ -224,12 +224,12 @@ Followwriting 短片演示如何借鉴论证写法、用本研究的结果落笔
     <th>QQ 交流群 1</th>
   </tr>
   <tr>
-    <td align="center"><a href=".github/assets/community/wechat-group-1.jpg"><img src=".github/assets/community/wechat-group-1.jpg" height="265" alt="PaperSpine 微信交流群 1 入群二维码"></a></td>
+    <td align="center"><a href=".github/assets/community/wechat-group-1.png"><img src=".github/assets/community/wechat-group-1.png" height="265" alt="PaperSpine 微信交流群 1 入群二维码"></a></td>
     <td align="center"><a href=".github/assets/community/qq-group-1.jpg"><img src=".github/assets/community/qq-group-1.jpg" height="265" alt="PaperSpine QQ 交流群 1 入群二维码"></a></td>
   </tr>
 </table>
 
-微信二维码请在 2026 年 12 月 7 日前扫描。
+微信二维码请在 2026 年 12 月 13 日前扫描。
 
 ## 开发与社区
 

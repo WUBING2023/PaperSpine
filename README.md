@@ -227,12 +227,12 @@ Scan with WeChat or QQ to join the discussion. Open either card for the original
     <th>QQ · Group 1</th>
   </tr>
   <tr>
-    <td align="center"><a href=".github/assets/community/wechat-group-1.jpg"><img src=".github/assets/community/wechat-group-1.jpg" height="265" alt="PaperSpine WeChat Group 1 invitation QR code"></a></td>
+    <td align="center"><a href=".github/assets/community/wechat-group-1.png"><img src=".github/assets/community/wechat-group-1.png" height="265" alt="PaperSpine WeChat Group 1 invitation QR code"></a></td>
     <td align="center"><a href=".github/assets/community/qq-group-1.jpg"><img src=".github/assets/community/qq-group-1.jpg" height="265" alt="PaperSpine QQ Group 1 invitation QR code"></a></td>
   </tr>
 </table>
 
-Scan the WeChat invite before December 7, 2026.
+Scan the WeChat invite before December 13, 2026.
 
 ## Development and community
 
